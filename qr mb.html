@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NUÔI TÔI 🐱 | Chiến dịch ủng hộ</title>
+    <!-- Font Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Thư viện qrcode-generator (đã sửa CDN đúng) -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <style>
+        :root {
+            --primary: #1976D2;
+            --primary-dark: #0D47A1;
+            --accent: #42A5F5;
+            --bg: #f5f9ff;
+            --card-bg: #ffffff;
+            --text: #1565C0;
+            --shadow: 0 6px 25px rgba(25,118,210,0.1);
+            --shadow-hover: 0 20px 40px rgba(25,118,210,0.2);
+            --radius: 20px;
+            --transition: all 0.4s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to bottom, #eef5ff, #f5faff);
+            color: #333;
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        header {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 16px 20px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 2em;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .main-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(25,118,210,0.05), rgba(66,165,245,0.05));
+            border-radius: var(--radius);
+            padding: 60px 24px;
+            text-align: center;
+            margin-bottom: 60px;
+            box-shadow: var(--shadow);
+        }
+
+        .hero h1 {
+            font-size: 2.8em;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto 36px;
+            line-height: 1.8;
+        }
+
+        .goal-text {
+            font-size: 1.4em;
+            font-weight: 700;
+            margin: 24px 0 16px;
+            color: var(--text);
+        }
+
+        .progress-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #e3f2fd;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .progress-fill {
+            height: 28px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            width: 36%;
+            transition: width 1.5s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 14px;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .section-title {
+            font-size: 2.2em;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--text);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            display: block;
+            margin: 16px auto 0;
+            border-radius: 2px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .product-image {
+            height: 220px;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 7em;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 24px;
+            text-align: center;
+        }
+
+        .product-name {
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .product-price {
+            font-size: 1.7em;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius);
+            max-width: 500px;
+            width: 100%;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .modal-icon {
+            font-size: 4.5em;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+
+        .modal-price {
+            font-size: 1.6em;
+            color: var(--accent);
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .modal-bank-info {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        #qrcode-container {
+            position: relative;
+            margin: 30px auto;
+            padding: 16px;
+            background: white;
+            border: 10px solid var(--primary);
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(25,118,210,0.2);
+            max-width: 340px;
+            min-height: 340px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .qr-loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .qr-loading .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #e3f2fd;
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 16px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .scan-qr-btn {
+            margin-top: 28px;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            font-size: 1.3em;
+            font-weight: 700;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(25,118,210,0.35);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            max-width: 320px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scan-qr-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .scan-qr-btn:hover::before {
+            left: 100%;
+        }
+
+        .scan-qr-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(25,118,210,0.45);
+        }
+
+        .scan-qr-btn:active {
+            transform: translateY(-2px);
+        }
+
+        .scan-qr-btn .icon {
+            font-size: 1.6em;
+        }
+
+        .scan-qr-btn .text {
+            letter-spacing: 0.5px;
+        }
+
+        .modal-note {
+            font-size: 1em;
+            color: #d32f2f;
+            font-weight: 600;
+            margin: 30px 0 24px;
+            line-height: 1.5;
+        }
+
+        .close-btn {
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+            box-shadow: 0 8px 25px rgba(25,118,210,0.3);
+        }
+
+        .close-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(25,118,210,0.4);
+        }
+
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            .product-image { height: 180px; font-size: 6em; }
+            .product-info { padding: 20px; }
+            .product-name { font-size: 1.3em; }
+            .product-price { font-size: 1.5em; }
+            .modal-content { padding: 40px 24px; max-width: 90%; }
+            #qrcode-container { max-width: 280px; min-height: 280px; }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">NUÔI TÔI 🐱</div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <section class="hero">
+            <h1>Chiến dịch "NUÔI TÔI"</h1>
+            <p>Xin chào mọi người!</p>
+            <div class="goal-text">Mục tiêu chiến dịch: 88.000.000 VND</div>
+            <div class="progress-container">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="progress-text">Đã đạt: 36% • Cảm ơn sự đồng hành của mọi người</div>
+        </section>
+
+        <h2 class="section-title">Các hình thức ủng hộ</h2>
+        <div class="products-grid">
+            <div class="product-card" data-name="Hoa hồng">
+                <div class="product-image">🌹</div>
+                <div class="product-info">
+                    <div class="product-name">Hoa hồng</div>
+                    <div class="product-price">1.000đ</div>
+                </div>
+            </div>
+
+            <div class="product-card" data-name="Trái Tim">
+                <div class="product-image">💖</div>
+                <div class="product-info">
+                    <div class="product-name">Trái Tim</div>
+                    <div class="product-price">5.000đ</div>
+                </div>
+            </div>
+
+            <!-- Các card khác giữ nguyên -->
+            <div class="product-card" data-name="Gấu bông">
+                <div class="product-image">🧸</div>
+                <div class="product-info">
+                    <div class="product-name">Gấu bông</div>
+                    <div class="product-price">29.000đ</div>
+                </div>
+            </div>
+
+            <div class="product-card" data-name="Mèo con">
+                <div class="product-image">😻</div>
+                <div class="product-info">
+                    <div class="product-name">Mèo con</div>
+                    <div class="product-price">99.000đ</div>
+                </div>
+            </div>
+
+            <div class="product-card" data-name="Cà phê">
+                <div class="product-image">☕</div>
+                <div class="product-info">
+                    <div class="product-name">Cà phê</div>
+                    <div class="product-price">20.000đ</div>
+                </div>
+            </div>
+
+            <div class="product-card" data-name="Bánh kem">
+                <div class="product-image">🎂</div>
+                <div class="product-info">
+                    <div class="product-name">Bánh kem</div>
+                    <div class="product-price">199.000đ</div>
+                </div>
+            </div>
+
+            <div class="product-card" data-name="Sư tử">
+                <div class="product-image">🦁</div>
+                <div class="product-info">
+                    <div class="product-name">Sư tử</div>
+                    <div class="product-price">1.399.000đ</div>
+                </div>
+            </div>
+
+            <div class="product-card" data-name="Tên lửa">
+                <div class="product-image">🚀</div>
+                <div class="product-info">
+                    <div class="product-name">Tên lửa</div>
+                    <div class="product-price">4.999.000đ</div>
+                </div>
+            </div>
+
+            <div class="product-card" data-name="Xe hơi">
+                <div class="product-image">🚗</div>
+                <div class="product-info">
+                    <div class="product-name">Xe hơi</div>
+                    <div class="product-price">999.000đ</div>
+                </div>
+            </div>
+
+            <div class="product-card" data-name="Du thuyền">
+                <div class="product-image">🛥️</div>
+                <div class="product-info">
+                    <div class="product-name">Du thuyền</div>
+                    <div class="product-price">2.999.000đ</div>
+                </div>
+            </div>
+
+            <div class="product-card" data-name="Máy bay">
+                <div class="product-image">✈️</div>
+                <div class="product-info">
+                    <div class="product-name">Máy bay</div>
+                    <div class="product-price">5.999.000đ</div>
+                </div>
+            </div>
+
+            <div class="product-card" data-name="Lâu đài">
+                <div class="product-image">🏰</div>
+                <div class="product-info">
+                    <div class="product-name">Lâu đài</div>
+                    <div class="product-price">19.999.000đ</div>
+                </div>
+            </div>
+
+            <div class="product-card" data-name="Ủng hộ tùy tâm">
+                <div class="product-image">💚</div>
+                <div class="product-info">
+                    <div class="product-name">Ủng hộ tùy tâm</div>
+                    <div class="product-price">50.000đ</div>
+                </div>
+            </div>
+
+            <div class="product-card" data-name="Sticker mèo cute">
+                <div class="product-image">😺</div>
+                <div class="product-info">
+                    <div class="product-name">Sticker mèo cute</div>
+                    <div class="product-price">10.000đ</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <p>Trang demo ủng hộ vui vẻ • QR chỉ mang tính minh họa • Không chuyển khoản thật</p>
+            <p>Được xây dựng bằng HTML, CSS và JavaScript thuần</p>
+            <p>© 2026 NUÔI TÔI 🐱 – Xin chân thành cảm ơn sự quan tâm của bạn</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-icon" id="modal-icon"></div>
+            <div class="modal-title" id="modal-name"></div>
+            <div class="modal-price" id="modal-price"></div>
+            <div class="modal-bank-info" id="modal-bank-info"></div>
+            
+            <div id="qrcode-container">
+                <div class="qr-loading">
+                    <div class="spinner"></div>
+                    <div>Đang tạo QR code...</div>
+                </div>
+            </div>
+
+            <button class="scan-qr-btn" id="scan-qr-btn" style="display:none;">
+                <span class="icon">📱</span>
+                <span class="text">Quét mã QR bằng camera</span>
+            </button>
+            
+            <p class="modal-note">QR chuyển khoản nhanh Việt QR (Napas 247) – Demo minh họa<br>Không chuyển khoản thật nhé!</p>
+            <button class="close-btn" id="close-modal">Cảm ơn bạn rất nhiều ❤️</button>
+        </div>
+    </div>
+
+    <script>
+        const baseData = "00020101021138530010A0000007270123000697042201096807920080208QRIBFTTA53037045802VN630489aa";
+
+        const cards = document.querySelectorAll('.product-card');
+        const modal = document.getElementById('modal');
+        const modalIcon = document.getElementById('modal-icon');
+        const modalName = document.getElementById('modal-name');
+        const modalPrice = document.getElementById('modal-price');
+        const modalBankInfo = document.getElementById('modal-bank-info');
+        const qrContainer = document.getElementById('qrcode-container');
+        const scanBtn = document.getElementById('scan-qr-btn');
+        const closeBtn = document.getElementById('close-modal');
+
+        cards.forEach(card => {
+            card.addEventListener('click', function () {
+                const name = this.dataset.name;
+                const priceDisplay = this.querySelector('.product-price').textContent;
+
+                modalIcon.textContent = this.querySelector('.product-image').textContent.trim();
+                modalName.textContent = name;
+                modalPrice.textContent = `Giá trị: ${priceDisplay}`;
+
+                modalBankInfo.innerHTML = `
+                    Ngân hàng: <strong>Ngân hàng mẫu (demo)</strong><br>
+                    Số tiền gợi ý: <strong>${priceDisplay}</strong><br>
+                    Nội dung gợi ý: <strong>UNG HO NUOI TOI - ${name}</strong>
+                `;
+
+                qrContainer.innerHTML = `
+                    <div class="qr-loading">
+                        <div class="spinner"></div>
+                        <div>Đang tạo QR code...</div>
+                    </div>
+                `;
+
+                scanBtn.style.display = 'none';
+
+                modal.style.display = 'flex';
+
+                setTimeout(() => {
+                    qrContainer.innerHTML = '';
+
+                    const qr = qrcode(0, 'M');
+                    qr.addData(baseData);
+                    qr.make();
+
+                    qrContainer.innerHTML = qr.createSvgTag({
+                        cellSize: 8,
+                        margin: 10,
+                        scalable: true
+                    });
+
+                    scanBtn.style.display = 'flex';
+                }, 800);
+            });
+        });
+
+        scanBtn.addEventListener('click', () => {
+            if (/Mobi|Android|iPhone/i.test(navigator.userAgent)) {
+                alert("Vui lòng dùng camera hoặc app ngân hàng để quét mã QR trên màn hình!");
+            } else {
+                alert("Bạn đang xem trên máy tính. Hãy dùng điện thoại để quét mã QR trên màn hình.");
+            }
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
